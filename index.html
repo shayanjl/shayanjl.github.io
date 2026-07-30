@@ -3,110 +3,27 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Shayan Jalali — Bioinformatics &amp; Computational Biology</title>
-  <meta name="description" content="Portfolio of Shayan Jalali — bioinformatics, systems biology, mathematical modeling, and machine learning for biomedical research." />
+  <title>Shayan Jalali - Bioinformatics &amp; Computational Biology</title>
+  <meta name="description" content="Portfolio of Shayan Jalali - bioinformatics, systems biology, mathematical modeling, and machine learning for biomedical research." />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>🧬</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="assets/react/portfolio-hero.css">
 </head>
 <body>
 
-  <!-- ============================================================
-       HEADER
-  ============================================================ -->
-  <header class="site-header" id="site-header">
-    <div class="container nav-inner">
-      <a class="brand" href="#home">Shayan Jalali</a>
-
-      <nav class="nav-links" id="nav-links" aria-label="Primary navigation">
-        <a href="#about">About</a>
-        <a href="#gallery">Gallery</a>
-        <a href="#testimonials">Testimonials</a>
-        <a href="#projects">Projects</a>
-        <a href="#publications">Publications</a>
-        <a href="#illustrations">Illustrations</a>
-        <a href="#contact">Contact</a>
-      </nav>
-
-      <div class="nav-actions">
-        <button class="btn btn-ghost btn-sm theme-btn" id="themeBtn" aria-label="Toggle colour theme">🌓 Auto</button>
-        <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">
-          <span></span><span></span><span></span>
-        </button>
-      </div>
-    </div>
-  </header>
+  <div id="portfolio-hero-root"></div>
 
   <main>
-
-    <!-- ============================================================
-         HERO
-    ============================================================ -->
-    <section class="hero" id="home">
-      <canvas id="hero-canvas" aria-hidden="true"></canvas>
-
-      <div class="container hero-inner">
-        <div class="hero-left">
-          <img src="assets/img/profile.jpg" alt="Shayan Jalali" class="avatar" width="72" height="72" />
-          <span class="hero-eyebrow">Bioinformatics · Systems Biology · ML</span>
-          <h1 class="hero-title">
-            Turning biological data<br>into <em>insight</em>.
-          </h1>
-          <p class="hero-lead">
-            I work across transcriptomics, systems biology, and mathematical
-            modeling — building reproducible analyses and clean visualizations
-            in R, Python, and Julia.
-          </p>
-          <div class="hero-cta">
-            <a class="btn btn-primary" href="ShayanJL.pdf" target="_blank" rel="noopener">Download CV</a>
-            <a class="btn btn-outline" href="#projects">View Projects</a>
-          </div>
-          <div class="hero-links">
-            <a class="icon-link" href="https://github.com/Shayanjl" target="_blank" rel="noopener">GitHub</a>
-            <a class="icon-link" href="https://www.linkedin.com/in/shayanjl" target="_blank" rel="noopener">LinkedIn</a>
-            <a class="icon-link" href="mailto:shayanjalali.bioinformatics@gmail.com">Gmail</a>
-            <a class="icon-link" href="https://orcid.org/0009-0005-3909-2920" target="_blank" rel="noopener">ORCID</a>
-            <a class="icon-link" href="https://youtube.com/@shayanjl" target="_blank" rel="noopener">YouTube</a>
-          </div>
-        </div>
-
-        <aside class="hero-card" aria-label="Quick profile">
-          <p class="hero-card-name">Shayan Jalali</p>
-          <ul class="info-list">
-            <li><span class="info-icon" aria-hidden="true">🎓</span> MSc Medical Biotechnology, UPO Italy</li>
-            <li><span class="info-icon" aria-hidden="true">🔬</span> Erasmus+ Researcher, RCSI Dublin</li>
-            <li><span class="info-icon" aria-hidden="true">🧮</span> Modeling: Julia · R · Python</li>
-            <li><span class="info-icon" aria-hidden="true">📍</span> Novara, Italy · Dublin, Ireland</li>
-          </ul>
-          <div class="tag-cloud">
-            <span class="tag">R</span>
-            <span class="tag">Python</span>
-            <span class="tag">Julia</span>
-            <span class="tag">WGCNA</span>
-            <span class="tag">scRNA-seq</span>
-            <span class="tag">DE</span>
-            <span class="tag">GSEA</span>
-            <span class="tag">Cytoscape</span>
-            <span class="tag">ODEs</span>
-            <span class="tag">ML</span>
-          </div>
-        </aside>
-      </div>
-
-      <div class="scroll-hint" aria-hidden="true">
-        <span class="scroll-text">Scroll</span>
-        <span class="scroll-bar"></span>
-      </div>
-    </section>
 
     <!-- ============================================================
          ABOUT
     ============================================================ -->
     <section class="section" id="about">
       <div class="container">
-        <p class="section-eyebrow">01 — About</p>
+        <p class="section-eyebrow">01 - About</p>
         <h2 class="section-title">Who I am</h2>
         <div class="about-body reveal">
           <p>I am a computational biologist working at the intersection of bioinformatics, biotechnology, and quantitative biology. I develop reproducible computational pipelines, analyze complex biological datasets, and apply statistical, machine learning, and modeling approaches to study biological systems. My interests include multi-omics data analysis, biomarker discovery, systems biology, and computational methods for advancing biomedical research and biotechnology applications.</p>
@@ -115,11 +32,11 @@
     </section>
 
     <!-- ============================================================
-         GALLERY — graduation photos auto-scroll slider
+         GALLERY - graduation photos auto-scroll slider
     ============================================================ -->
     <section class="section" id="gallery">
       <div class="container">
-        <p class="section-eyebrow">02 — Gallery</p>
+        <p class="section-eyebrow">02 - Gallery</p>
         <h2 class="section-title">Photos</h2>
 
         <div class="slider-wrap reveal">
@@ -148,7 +65,7 @@
     ============================================================ -->
     <section class="section" id="testimonials">
       <div class="container">
-        <p class="section-eyebrow">03 — Testimonials</p>
+        <p class="section-eyebrow">03 - Testimonials</p>
         <h2 class="section-title">What colleagues say</h2>
 
         <div class="grid grid-2">
@@ -201,7 +118,7 @@
     ============================================================ -->
     <section class="section" id="projects">
       <div class="container">
-        <p class="section-eyebrow">04 — Projects</p>
+        <p class="section-eyebrow">04 - Projects</p>
         <h2 class="section-title">Selected work</h2>
 
         <div class="grid grid-3">
@@ -299,7 +216,7 @@
     ============================================================ -->
     <section class="section" id="publications">
       <div class="container">
-        <p class="section-eyebrow">05 — Publications</p>
+        <p class="section-eyebrow">05 - Publications</p>
         <h2 class="section-title">Scholarly Outputs</h2>
 
         <div class="pub-list">
@@ -373,11 +290,11 @@
     </section>
 
     <!-- ============================================================
-         SCIENTIFIC ILLUSTRATIONS — auto-scroll slider
+         SCIENTIFIC ILLUSTRATIONS - auto-scroll slider
     ============================================================ -->
     <section class="section" id="illustrations">
       <div class="container">
-        <p class="section-eyebrow">06 — Illustrations</p>
+        <p class="section-eyebrow">06 - Illustrations</p>
         <h2 class="section-title">Scientific Illustrations</h2>
         <p class="section-desc">Figures and graphical abstracts designed for research papers and presentations.</p>
 
@@ -410,7 +327,7 @@
     ============================================================ -->
     <section class="section" id="contact">
       <div class="container">
-        <p class="section-eyebrow">07 — Contact</p>
+        <p class="section-eyebrow">07 - Contact</p>
         <h2 class="section-title">Get in touch</h2>
         <p class="section-desc">Open to research collaborations, PhD opportunities, and interesting projects in computational biology.</p>
 
@@ -448,9 +365,11 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <span class="footer-copy">© <span id="year"></span> Shayan Jalali</span>
-      <span class="footer-tech">HTML · CSS · JS · Bioinformatics</span>
+      <span class="footer-tech">React · TypeScript · Tailwind CSS · Bioinformatics</span>
     </div>
   </footer>
+
+  <script type="module" src="assets/react/portfolio-hero.js"></script>
 
   <!-- ============================================================
        SCRIPTS
@@ -459,65 +378,8 @@
   (() => {
     'use strict';
 
-    /* ── Theme toggle ─────────────────────────────────────────── */
-    const themeBtn = document.getElementById('themeBtn');
-    const ICONS   = { auto:'🌓', dark:'🌚', light:'🌞' };
-    const LABELS  = { auto:'Auto', dark:'Dark', light:'Light' };
-    const CYCLE   = { auto:'dark', dark:'light', light:'auto' };
-
-    const applyTheme = mode => {
-      if (mode === 'auto') document.documentElement.removeAttribute('data-theme');
-      else document.documentElement.setAttribute('data-theme', mode);
-      localStorage.setItem('theme', mode);
-      themeBtn.textContent = `${ICONS[mode]} ${LABELS[mode]}`;
-    };
-
-    applyTheme(localStorage.getItem('theme') || 'auto');
-    themeBtn.addEventListener('click', () =>
-      applyTheme(CYCLE[localStorage.getItem('theme') || 'auto'])
-    );
-
     /* ── Year ─────────────────────────────────────────────────── */
     document.getElementById('year').textContent = new Date().getFullYear();
-
-    /* ── Sticky header ────────────────────────────────────────── */
-    const header = document.getElementById('site-header');
-    window.addEventListener('scroll', () =>
-      header.classList.toggle('scrolled', window.scrollY > 20),
-      { passive: true }
-    );
-
-    /* ── Mobile menu ──────────────────────────────────────────── */
-    const menuBtn  = document.getElementById('menuBtn');
-    const navLinks = document.getElementById('nav-links');
-
-    menuBtn.addEventListener('click', () => {
-      const open = navLinks.classList.toggle('open');
-      menuBtn.classList.toggle('open', open);
-      menuBtn.setAttribute('aria-expanded', open);
-    });
-    navLinks.querySelectorAll('a').forEach(a =>
-      a.addEventListener('click', () => {
-        navLinks.classList.remove('open');
-        menuBtn.classList.remove('open');
-        menuBtn.setAttribute('aria-expanded', false);
-      })
-    );
-
-    /* ── Active nav link on scroll ────────────────────────────── */
-    const sections    = [...document.querySelectorAll('section[id]')];
-    const allNavLinks = [...document.querySelectorAll('.nav-links a[href^="#"]')];
-
-    const setActive = () => {
-      const y = window.scrollY + 130;
-      let current = sections[0]?.id;
-      for (const s of sections) if (s.offsetTop <= y) current = s.id;
-      allNavLinks.forEach(a =>
-        a.classList.toggle('active', a.getAttribute('href') === `#${current}`)
-      );
-    };
-    setActive();
-    window.addEventListener('scroll', setActive, { passive: true });
 
     /* ── Scroll reveal ────────────────────────────────────────── */
     const ro = new IntersectionObserver(entries => {
@@ -612,71 +474,6 @@
 
     initSlider({ sliderId:'gallery-slider',       dotsId:'gallery-dots', progressId:'gallery-progress', interval:2500 });
     initSlider({ sliderId:'illustrations-slider', dotsId:'illus-dots',   progressId:'illus-progress',   interval:3500 });
-
-    /* ── Hero canvas particle network ─────────────────────────── */
-    const canvas = document.getElementById('hero-canvas');
-    if (!canvas || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-    const ctx = canvas.getContext('2d');
-    let W, H, pts = [];
-    const COUNT = 55;
-    const LINK_DIST = 130;
-
-    const resize = () => {
-      W = canvas.width  = canvas.offsetWidth;
-      H = canvas.height = canvas.offsetHeight;
-    };
-
-    class Point {
-      constructor() { this.init(); }
-      init() {
-        this.x  = Math.random() * W;
-        this.y  = Math.random() * H;
-        this.vx = (Math.random() - 0.5) * 0.38;
-        this.vy = (Math.random() - 0.5) * 0.38;
-        this.r  = Math.random() * 1.6 + 0.5;
-        this.a  = Math.random() * 0.45 + 0.18;
-      }
-      update() {
-        this.x += this.vx; this.y += this.vy;
-        if (this.x < 0 || this.x > W) this.vx *= -1;
-        if (this.y < 0 || this.y > H) this.vy *= -1;
-      }
-      draw() {
-        ctx.beginPath();
-        ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(0,212,255,${this.a})`;
-        ctx.fill();
-      }
-    }
-
-    const tick = () => {
-      ctx.clearRect(0, 0, W, H);
-      for (let i = 0; i < pts.length; i++) {
-        for (let j = i + 1; j < pts.length; j++) {
-          const dx = pts[i].x - pts[j].x;
-          const dy = pts[i].y - pts[j].y;
-          const d2 = dx * dx + dy * dy;
-          if (d2 < LINK_DIST * LINK_DIST) {
-            const alpha = 0.1 * (1 - Math.sqrt(d2) / LINK_DIST);
-            ctx.beginPath();
-            ctx.moveTo(pts[i].x, pts[i].y);
-            ctx.lineTo(pts[j].x, pts[j].y);
-            ctx.strokeStyle = `rgba(0,212,255,${alpha})`;
-            ctx.lineWidth = 0.7;
-            ctx.stroke();
-          }
-        }
-        pts[i].update();
-        pts[i].draw();
-      }
-      requestAnimationFrame(tick);
-    };
-
-    resize();
-    pts = Array.from({ length: COUNT }, () => new Point());
-    tick();
-    window.addEventListener('resize', () => { resize(); pts.forEach(p => p.init()); }, { passive: true });
 
   })();
   </script>
