@@ -72,11 +72,10 @@
     </div>
   </header>
 
-  <section class="hero" id="home" data-hero data-avatar-base="assets/avatar/avatar-base.webp" data-avatar-glasses="assets/avatar/avatar-glasses.webp" data-avatar-depth="assets/avatar/avatar-depth.webp" aria-label="Introduction">
+  <section class="hero" id="home" data-hero aria-label="Introduction">
     <canvas class="stage-layer" id="stage-back" aria-hidden="true"></canvas>
     <h1 class="hero-name"><span>Shayan</span> <span>Jalali</span></h1>
-    <canvas class="stage-layer" id="stage-front" aria-hidden="true"></canvas>
-    <img class="hero-fallback" src="assets/avatar/avatar-front.webp" alt="Portrait of Shayan Jalali" width="724" height="1112" />
+    <img class="hero-portrait" src="assets/avatar/avatar-front.webp" alt="Portrait of Shayan Jalali" width="724" height="1112" fetchpriority="high" />
 
     <nav class="orbit" aria-label="Sections">
       <ul>
@@ -507,24 +506,6 @@
       menuBtn.setAttribute('aria-expanded', 'false');
       menuBtn.setAttribute('aria-label', 'Open menu');
     }));
-
-    /* ── Section icons around the avatar drift with the pointer ─── */
-    const orbit = document.querySelector('.orbit');
-    if (orbit && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      window.addEventListener('pointermove', e => {
-        orbit.style.setProperty('--px', (e.clientX / window.innerWidth - 0.5).toFixed(3));
-        orbit.style.setProperty('--py', (e.clientY / window.innerHeight - 0.5).toFixed(3));
-      }, { passive: true });
-    }
-
-    /* ── Hero name drifts up as the page scrolls ───────────────── */
-    const heroName = document.querySelector('.hero-name');
-    if (heroName && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      window.addEventListener('scroll', () => {
-        const y = Math.min(window.scrollY, window.innerHeight);
-        heroName.style.transform = `translate3d(0, ${y * -0.25}px, 0)`;
-      }, { passive: true });
-    }
 
     /* ── Scroll reveals: the page is "scanned" into focus ─────── */
     const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;

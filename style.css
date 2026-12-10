@@ -155,20 +155,20 @@ h1, h2, h3 { font-family: var(--font-display); }
   font-weight: 900; font-stretch: 125%;
   line-height: .86; letter-spacing: -.035em; text-transform: uppercase;
   color: var(--accent);
-  user-select: none; will-change: transform;
+  user-select: none;
 }
-/* Layers, back to front: helix canvas, name, avatar canvas, then the controls. */
+/* Layers, back to front: helix canvas, name, portrait, then the controls. */
 .stage-layer { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
 #stage-back  { z-index: 0; }
-#stage-front { z-index: 2; }
-.hero-fallback {
-  position: absolute; z-index: 2; left: 50%; bottom: 0; transform: translateX(-50%);
+/* The portrait is a still image; its rounded base sits just below the hero's edge. */
+.hero-portrait {
+  position: absolute; z-index: 2; left: 50%; bottom: -6.4%; transform: translateX(-50%);
   height: 80%; width: auto; max-width: 94%; object-fit: contain;
-  -webkit-mask-image: linear-gradient(to top, transparent 0, #000 7%);
-          mask-image: linear-gradient(to top, transparent 0, #000 7%);
-  transition: opacity .6s ease;
+  filter: drop-shadow(0 0 1.5px rgba(79,195,247,.55)) drop-shadow(0 0 24px rgba(79,195,247,.16));
+  -webkit-mask-image: linear-gradient(to top, transparent 4%, #000 12%);
+          mask-image: linear-gradient(to top, transparent 4%, #000 12%);
+  user-select: none;
 }
-.hero.is-ready .hero-fallback { opacity: 0; pointer-events: none; }
 
 .hero-intro {
   position: absolute; z-index: 3; left: max(28px, 4vw); bottom: 7vh;
@@ -203,22 +203,18 @@ h1, h2, h3 { font-family: var(--font-display); }
 .orbit {
   --cx: 50%; --cy: 52%;
   --rx: min(30vw, 420px); --ry: 22%;
-  --px: 0; --py: 0;
   position: absolute; inset: 0; z-index: 3; pointer-events: none;
 }
 .orbit-item {
   position: absolute;
   left: calc(var(--cx) + var(--x) * var(--rx));
   top:  calc(var(--cy) + var(--y) * var(--ry));
-  transform: translate(calc(-50% + var(--px) * -22px), calc(-50% + var(--py) * -14px));
-  transition: transform .5s var(--ease-out);
+  transform: translate(-50%, -50%);
   pointer-events: auto;
 }
 .orbit-item a {
   display: flex; align-items: center; gap: 10px;
   color: var(--text); font-weight: 600; font-size: .95rem;
-  animation: bob 6s ease-in-out infinite;
-  animation-delay: calc(var(--i) * -0.75s);
 }
 .orbit-item.is-left a { flex-direction: row-reverse; }
 .orbit-dot {
@@ -240,7 +236,6 @@ h1, h2, h3 { font-family: var(--font-display); }
   transform: scale(1.1); box-shadow: 0 0 0 6px rgba(240,188,0,.16);
 }
 .orbit-item a:hover .orbit-label { color: var(--accent); }
-@keyframes bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -6px; } }
 
 /* While the hero is on screen the sections sit around the avatar,
    so the top bar shows its links only after scrolling. */
@@ -747,8 +742,6 @@ h1, h2, h3 { font-family: var(--font-display); }
   .project-card, .project-img-wrap img, .gallery-grid img, .btn { transition: none; }
   .project-card:hover, .project-card:hover .project-img-wrap img, .gallery-grid li:hover img, .btn-gold:hover { transform: none; }
   html { scroll-behavior: auto; }
-  .orbit-item a { animation: none; }
-  .orbit-item { transition: none; }
 }
 
 /* ============================================================
@@ -778,7 +771,9 @@ h1, h2, h3 { font-family: var(--font-display); }
   .stage-layer   { height: 88svh; bottom: auto; }
   .hero-name     { top: 92px; font-size: 17.5vw; line-height: .86; white-space: normal; }
   .hero-name span { display: block; }
-  .hero-fallback { top: calc(88svh * .4); bottom: auto; height: calc(88svh * .6); }
+  .hero-portrait { top: calc(88svh * .4); bottom: auto; height: calc(88svh * .6);
+                   -webkit-mask-image: linear-gradient(to top, transparent 0, #000 20%);
+                           mask-image: linear-gradient(to top, transparent 0, #000 20%); }
   .orbit         { bottom: auto; height: 88svh; --cy: 63%; --rx: 41vw; --ry: 21%; }
   .orbit-label   { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .orbit-dot     { width: 44px; height: 44px; }
