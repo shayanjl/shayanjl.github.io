@@ -72,9 +72,10 @@
     </div>
   </header>
 
-  <section class="hero" id="home" data-hero data-avatar="assets/avatar/avatar-front.webp" aria-label="Introduction">
+  <section class="hero" id="home" data-hero data-avatar-base="assets/avatar/avatar-base.webp" data-avatar-glasses="assets/avatar/avatar-glasses.webp" data-avatar-depth="assets/avatar/avatar-depth.webp" aria-label="Introduction">
+    <canvas class="stage-layer" id="stage-back" aria-hidden="true"></canvas>
     <h1 class="hero-name"><span>Shayan</span> <span>Jalali</span></h1>
-    <canvas id="stage" aria-hidden="true"></canvas>
+    <canvas class="stage-layer" id="stage-front" aria-hidden="true"></canvas>
     <img class="hero-fallback" src="assets/avatar/avatar-front.webp" alt="Portrait of Shayan Jalali" width="724" height="1112" />
 
     <nav class="orbit" aria-label="Sections">
@@ -129,6 +130,11 @@
       <div class="scalebar"><span></span>Turku · 60.45° N</div>
     </div>
   </section>
+
+  <div class="depth-gauge" aria-hidden="true">
+    <span class="depth-track"><span class="depth-fill"></span></span>
+    <span class="depth-label">Z <b data-depth>000.0</b> µm</span>
+  </div>
 
   <main>
 
@@ -520,13 +526,76 @@
       }, { passive: true });
     }
 
-    /* ── Scroll reveal ────────────────────────────────────────── */
+    /* ── Scroll reveals: the page is "scanned" into focus ─────── */
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const ro = new IntersectionObserver(entries => {
+      let n = 0;
       entries.forEach(e => {
-        if (e.isIntersecting) { e.target.classList.add('show'); ro.unobserve(e.target); }
+        if (!e.isIntersecting) return;
+        e.target.style.setProperty('--d', `${(n++) * 110}ms`);   // blocks arriving together scan one after another
+        e.target.classList.add('show');
+        ro.unobserve(e.target);
       });
-    }, { threshold: 0.1 });
+    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
     document.querySelectorAll('.reveal').forEach(el => ro.observe(el));
+
+    /* Section titles decode from DNA letters, like a read being sequenced */
+    const BASES = 'ACGT';
+    const decode = el => {
+      const text = el.dataset.text;
+      if (calm) { el.textContent = text; return; }
+      const start = performance.now(), dur = 900;
+      const tick = now => {
+        const p = Math.min(1, (now - start) / dur);
+        el.textContent = [...text].map((ch, i) => {
+          if (ch === ' ' || i / text.length < p) return ch;
+          return BASES[(Math.random() * 4) | 0];
+        }).join('');
+        if (p < 1) requestAnimationFrame(tick); else el.textContent = text;
+      };
+      requestAnimationFrame(tick);
+    };
+    const ho = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        e.target.classList.add('is-on');
+        decode(e.target.querySelector('.section-title'));
+        ho.unobserve(e.target);
+      });
+    }, { threshold: 0.6 });
+    document.querySelectorAll('.section-head').forEach(h => {
+      const t = h.querySelector('.section-title');
+      t.dataset.text = t.textContent;
+      t.setAttribute('aria-label', t.textContent);
+      ho.observe(h);
+    });
+
+    /* Experience line grows with the scroll; each step lights up as it is reached.
+       The depth gauge on the right reads the scroll position as focus depth. */
+    const timeline = document.querySelector('.timeline');
+    const steps = timeline ? [...timeline.querySelectorAll('.timeline-item')] : [];
+    const gauge = document.querySelector('.depth-gauge');
+    const gaugeValue = gauge && gauge.querySelector('[data-depth]');
+    const hero = document.querySelector('.hero');
+    const onDepth = () => {
+      const vh = window.innerHeight;
+      if (timeline) {
+        const r = timeline.getBoundingClientRect();
+        const p = Math.min(1, Math.max(0, (vh * 0.72 - r.top) / r.height));
+        timeline.style.setProperty('--grow', p.toFixed(3));
+        steps.forEach(li => li.classList.toggle('is-lit', (li.offsetTop + 10) / r.height <= p + 0.001));
+      }
+      if (gauge) {
+        const max = document.documentElement.scrollHeight - vh;
+        const p = max > 0 ? window.scrollY / max : 0;
+        gauge.style.setProperty('--p', p.toFixed(4));
+        gauge.classList.toggle('is-on', window.scrollY > hero.offsetHeight * 0.55);
+        gaugeValue.textContent = (p * 240).toFixed(1).padStart(5, '0');
+      }
+    };
+    window.addEventListener('scroll', onDepth, { passive: true });
+    window.addEventListener('resize', onDepth);
+    onDepth();
 
     /* ── Slider engine ────────────────────────────────────────── */
     const initSlider = ({ sliderId, dotsId, progressId, interval = 3000 }) => {

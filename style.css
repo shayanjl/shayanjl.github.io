@@ -149,7 +149,7 @@ h1, h2, h3 { font-family: var(--font-display); }
   isolation: isolate;
 }
 .hero-name {
-  position: absolute; left: 0; right: 0; top: 15vh; z-index: 0;
+  position: absolute; left: 0; right: 0; top: max(15vh, 96px); z-index: 1;
   text-align: center; white-space: nowrap;
   font-size: clamp(3rem, 8.2vw, 10.5rem);
   font-weight: 900; font-stretch: 125%;
@@ -157,9 +157,12 @@ h1, h2, h3 { font-family: var(--font-display); }
   color: var(--accent);
   user-select: none; will-change: transform;
 }
-#stage { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; display: block; }
+/* Layers, back to front: helix canvas, name, avatar canvas, then the controls. */
+.stage-layer { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
+#stage-back  { z-index: 0; }
+#stage-front { z-index: 2; }
 .hero-fallback {
-  position: absolute; z-index: 1; left: 50%; bottom: 0; transform: translateX(-50%);
+  position: absolute; z-index: 2; left: 50%; bottom: 0; transform: translateX(-50%);
   height: 80%; width: auto; max-width: 94%; object-fit: contain;
   -webkit-mask-image: linear-gradient(to top, transparent 0, #000 7%);
           mask-image: linear-gradient(to top, transparent 0, #000 7%);
@@ -168,7 +171,7 @@ h1, h2, h3 { font-family: var(--font-display); }
 .hero.is-ready .hero-fallback { opacity: 0; pointer-events: none; }
 
 .hero-intro {
-  position: absolute; z-index: 2; left: max(28px, 4vw); bottom: 7vh;
+  position: absolute; z-index: 3; left: max(28px, 4vw); bottom: 7vh;
   max-width: 330px;
 }
 .hero-role {
@@ -179,7 +182,7 @@ h1, h2, h3 { font-family: var(--font-display); }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 
 .hero-stage {
-  position: absolute; z-index: 2; right: max(28px, 4vw); bottom: 7vh;
+  position: absolute; z-index: 3; right: max(28px, 4vw); bottom: 7vh;
   font-family: var(--font-mono); font-size: .74rem; color: var(--muted);
   display: grid; gap: 16px; justify-items: end; text-align: right;
 }
@@ -199,9 +202,9 @@ h1, h2, h3 { font-family: var(--font-display); }
 /* ── Section icons around the avatar ───────────────────────── */
 .orbit {
   --cx: 50%; --cy: 52%;
-  --rx: min(30vw, 420px); --ry: 22vh;
+  --rx: min(30vw, 420px); --ry: 22%;
   --px: 0; --py: 0;
-  position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  position: absolute; inset: 0; z-index: 3; pointer-events: none;
 }
 .orbit-item {
   position: absolute;
@@ -301,13 +304,19 @@ h1, h2, h3 { font-family: var(--font-display); }
   align-items: start;
 }
 
-.timeline { position: relative; display: grid; gap: 30px; }
+.timeline {
+  position: relative; display: grid; gap: 30px;
+  background: linear-gradient(var(--border), var(--border)) no-repeat 5px 8px / 1px calc(100% - 16px);
+}
 .timeline::before {
   content: "";
   position: absolute;
-  left: 5px; top: 8px; bottom: 8px;
-  width: 1px;
-  background: var(--border);
+  left: 4px; top: 8px; bottom: 8px;
+  width: 3px; border-radius: 2px;
+  background: linear-gradient(to bottom, var(--accent), #4FC3F7);
+  box-shadow: 0 0 12px rgba(240,188,0,.35);
+  transform-origin: top;
+  transform: scaleY(var(--grow, 0));
 }
 .timeline-item { position: relative; padding-left: 32px; }
 .timeline-item::before {
@@ -318,7 +327,9 @@ h1, h2, h3 { font-family: var(--font-display); }
   border-radius: 50%;
   background: var(--bg);
   border: 2px solid var(--muted);
+  transition: border-color .4s ease, box-shadow .4s ease, background .4s ease;
 }
+.timeline-item.is-lit::before { border-color: var(--accent); box-shadow: 0 0 0 4px rgba(var(--accent-rgb), .14); }
 .timeline-item.is-current::before {
   background: var(--accent);
   border-color: var(--accent);
@@ -660,21 +671,78 @@ h1, h2, h3 { font-family: var(--font-display); }
 .footer-tech { font-size: .85rem; color: var(--muted); }
 
 /* ============================================================
-   SCROLL REVEAL
+   SCROLL REVEALS
+   Each block is scanned in by a laser line (like a confocal
+   microscope) and pulled into focus. --d staggers blocks that
+   arrive together (set in the page script).
 ============================================================ */
-.reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s var(--ease-out), transform .7s var(--ease-out); }
-.reveal.show { opacity: 1; transform: none; }
-.grid .reveal:nth-child(2) { transition-delay: .06s; }
-.grid .reveal:nth-child(3) { transition-delay: .12s; }
-.grid .reveal:nth-child(4) { transition-delay: .18s; }
-.grid .reveal:nth-child(5) { transition-delay: .24s; }
-.grid .reveal:nth-child(6) { transition-delay: .30s; }
+.reveal { position: relative; opacity: 0; }
+/* The scan runs as an animation that starts only once the block is on screen
+   (a clip-path present before that would hide it from the scroll observer). */
+.reveal.show { animation: scan-in 1.15s cubic-bezier(.45,.05,.25,1) var(--d, 0ms) both; }
+@keyframes scan-in {
+  0%   { opacity: 1; clip-path: inset(0 0 100% 0); translate: 0 18px; filter: blur(10px) saturate(.25); }
+  65%  { filter: blur(2px) saturate(.8); }
+  100% { opacity: 1; clip-path: inset(-40px -40px -40px -40px); translate: 0 0; filter: none; }
+}
+.reveal::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background:
+    linear-gradient(90deg, transparent, #4FC3F7 16%, #F0BC00 50%, #4FC3F7 84%, transparent) bottom / 100% 2px no-repeat,
+    linear-gradient(to bottom, transparent 55%, rgba(240,188,0,.07));
+  opacity: 0;
+  transform: translateY(-100%);
+}
+.reveal.show::after { animation: scan 1.15s cubic-bezier(.45,.05,.25,1) var(--d, 0ms) both; }
+@keyframes scan {
+  0%   { transform: translateY(-100%); opacity: 1; }
+  82%  { opacity: 1; }
+  100% { transform: translateY(0); opacity: 0; }
+}
+/* Project cards keep their own hover motion alongside the reveal. */
+/* Project images arrive in the blue channel, then merge into full colour. */
+.project-card.reveal .project-img-wrap img {
+  filter: grayscale(1) sepia(1) hue-rotate(165deg) saturate(2.6) brightness(.72);
+  transition: filter 1.6s ease calc(var(--d, 0ms) + 600ms), transform .6s var(--ease-out);
+}
+.project-card.reveal.show .project-img-wrap img { filter: none; }
+
+/* Section icons draw themselves in as their heading arrives. */
+.section-icon {
+  stroke-dasharray: 120; stroke-dashoffset: 120; opacity: 0;
+  transition: stroke-dashoffset 1.5s var(--ease-out) .1s, opacity .4s ease;
+}
+.section-head.is-on .section-icon { stroke-dashoffset: 0; opacity: 1; }
+.section-title { min-height: 1.05em; }
+
+/* Depth gauge: scroll position read as focus depth (wide screens only). */
+.depth-gauge {
+  position: fixed; right: 22px; top: 50%; z-index: 250;
+  transform: translateY(-50%);
+  display: grid; justify-items: center; gap: 12px;
+  font-family: var(--font-mono); font-size: .68rem; color: var(--muted);
+  opacity: 0; transition: opacity .4s ease; pointer-events: none;
+}
+.depth-gauge.is-on { opacity: 1; }
+.depth-track { display: block; width: 2px; height: 34vh; background: var(--border); border-radius: 2px; overflow: hidden; }
+.depth-fill {
+  display: block; width: 100%; height: 100%;
+  background: linear-gradient(to bottom, #4FC3F7, var(--accent));
+  transform-origin: top; transform: scaleY(var(--p, 0));
+}
+.depth-label { writing-mode: vertical-rl; transform: rotate(180deg); letter-spacing: .06em; white-space: nowrap; }
+.depth-label b { color: var(--accent); font-weight: 500; font-variant-numeric: tabular-nums; }
+@media (max-width: 1240px) { .depth-gauge { display: none; } }
 
 /* ============================================================
    REDUCED MOTION
 ============================================================ */
 @media (prefers-reduced-motion: reduce) {
-  .reveal { opacity: 1; transform: none; transition: none; }
+  .reveal, .reveal.show { opacity: 1; animation: none; }
+  .reveal::after { display: none; }
+  .project-card.reveal .project-img-wrap img { filter: none; transition: none; }
+  .section-icon { stroke-dashoffset: 0; opacity: 1; transition: none; }
+  .timeline::before { transform: none; }
   .slide  { transition: none; }
   .project-card, .project-img-wrap img, .gallery-grid img, .btn { transition: none; }
   .project-card:hover, .project-card:hover .project-img-wrap img, .gallery-grid li:hover img, .btn-gold:hover { transform: none; }
@@ -695,17 +763,19 @@ h1, h2, h3 { font-family: var(--font-display); }
   .topbar-cv     { margin-left: auto; }
   .menu-open .nav {
     display: grid; position: absolute; top: 72px; left: 0; right: 0;
-    background: rgba(2,5,11,.96); border-bottom: 1px solid var(--border);
+    background: var(--bg); border-bottom: 1px solid var(--border);
+    box-shadow: 0 24px 40px rgba(0,0,0,.5);
     padding: 10px 20px 18px; gap: 2px;
   }
   .menu-open .nav a { padding: 12px 10px; font-size: 1rem; }
 }
 
-@media (max-width: 760px) {
-  /* Phone: the stage is the first 88% of the screen, intro and readout follow it. */
+@media (max-width: 760px), (orientation: portrait) and (max-width: 1100px) {
+  /* Phones and upright tablets: the stage is the first 88% of the screen,
+     intro and readout follow it. */
   .hero          { height: auto; min-height: 0; }
   .hero::before  { content: ""; display: block; height: 88svh; }
-  #stage         { height: 88svh; bottom: auto; }
+  .stage-layer   { height: 88svh; bottom: auto; }
   .hero-name     { top: 92px; font-size: 17.5vw; line-height: .86; white-space: normal; }
   .hero-name span { display: block; }
   .hero-fallback { top: calc(88svh * .4); bottom: auto; height: calc(88svh * .6); }
@@ -713,8 +783,8 @@ h1, h2, h3 { font-family: var(--font-display); }
   .orbit-label   { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .orbit-dot     { width: 44px; height: 44px; }
   .orbit-dot svg { width: 21px; height: 21px; }
-  .hero-intro, .hero-stage { position: relative; left: auto; right: auto; bottom: auto; z-index: 2; }
-  .hero-intro    { max-width: none; padding: 8px 20px 0; }
+  .hero-intro, .hero-stage { position: relative; left: auto; right: auto; bottom: auto; z-index: 3; }
+  .hero-intro    { max-width: 640px; padding: 8px 20px 0; }
   .hero-stage    { justify-items: start; text-align: left; padding: 30px 20px 44px; }
   .channels li   { justify-content: flex-start; }
   .scalebar      { justify-items: start; }

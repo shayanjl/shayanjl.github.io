@@ -4,6 +4,8 @@
  *   relief so it turns with real perspective when the visitor moves the pointer.
  * - A gold key light follows the pointer across the face, like stage illumination.
  * - A double helix and fluorescent specks float behind, in the gold and blue channels.
+ * Two canvases: the helix and specks draw on the back one, the avatar on the front one,
+ * so the name (plain HTML between them) sits behind the avatar and in front of the helix.
  * Build: npm run build  (bundles this file into assets/js/scene.js)
  */
 import {
@@ -17,7 +19,8 @@ const GOLD = new Color("#F0BC00");
 const BLUE = new Color("#4FC3F7");
 
 const root = document.querySelector("[data-hero]");
-const canvas = document.getElementById("stage");
+const backCanvas = document.getElementById("stage-back");
+const canvas = document.getElementById("stage-front");
 const readX = document.querySelector("[data-stage-x]");
 const readY = document.querySelector("[data-stage-y]");
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -29,92 +32,142 @@ function webglAvailable() {
   } catch { return false; }
 }
 
-if (root && canvas && webglAvailable()) start();
+if (root && canvas && backCanvas && webglAvailable()) start();
 
 function start() {
-  const renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-  renderer.outputColorSpace = SRGBColorSpace;
+  const makeRenderer = (el) => {
+    const r = new WebGLRenderer({ canvas: el, antialias: true, alpha: true, powerPreference: "high-performance" });
+    r.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    r.outputColorSpace = SRGBColorSpace;
+    return r;
+  };
+  const renderer = makeRenderer(canvas);        // front: the avatar
+  const backRenderer = makeRenderer(backCanvas); // back: helix and specks
 
   const scene = new Scene();
-  scene.fog = new Fog(0x02050b, 9, 22);
+  const backScene = new Scene();
+  backScene.fog = new Fog(0x02050b, 9, 22);
   const camera = new PerspectiveCamera(32, 1, 0.1, 60);
   camera.position.set(0, 0, 11);
 
   /* ── Avatar ─────────────────────────────────────────────── */
-  const avatarSrc = root.dataset.avatar;
-  const tex = new TextureLoader().load(avatarSrc, (t) => {
-    aspect = t.image.width / t.image.height;
-    layout();
-    root.classList.add("is-ready");
-  });
-  tex.colorSpace = SRGBColorSpace;
-  tex.anisotropy = 4;
-  let aspect = 0.65;
+  // Three layers made from the portrait: the face (frames painted out), the glasses
+  // frames on their own, and a depth map of the head and shoulders.
+  const loader = new TextureLoader();
+  let pending = 3, aspect = 0.65;
+  const done = () => { if (--pending === 0) { layout(); root.classList.add("is-ready"); } };
+  const load = (url, color) => {
+    const t = loader.load(url, (tx) => { if (color) aspect = tx.image.width / tx.image.height; done(); }, undefined, () => done());
+    if (color) { t.colorSpace = SRGBColorSpace; t.anisotropy = 4; }
+    return t;
+  };
+  const faceTex = load(root.dataset.avatarBase, true);
+  const glassesTex = load(root.dataset.avatarGlasses, true);
+  const depthTex = load(root.dataset.avatarDepth, false);
 
-  const avatarMat = new ShaderMaterial({
+  const shared = {
+    depthMap: { value: depthTex },
+    relief: { value: 0.85 },
+    light: { value: new Vector3(0.4, 0.3, 1).normalize() },
+    gold: { value: GOLD },
+    blue: { value: BLUE },
+    fade: { value: 1 },
+    baseFade: { value: 0.06 },
+  };
+  const depthGLSL = /* glsl */ `
+    uniform sampler2D depthMap;
+    uniform float relief;
+    float D(vec2 uv) { return texture2D(depthMap, uv).r; }
+    const float EYE_V = 0.615;   // height of the eyes in the texture
+  `;
+
+  const faceMat = new ShaderMaterial({
     transparent: true,
-    uniforms: {
-      map: { value: tex },
-      relief: { value: 0.85 },
-      light: { value: new Vector3(0.4, 0.3, 1).normalize() },
-      gold: { value: GOLD },
-      blue: { value: BLUE },
-      fade: { value: 1 },
-      baseFade: { value: 0.06 },
-    },
-    vertexShader: /* glsl */ `
-      uniform float relief;
+    uniforms: { ...shared, map: { value: faceTex }, glassesMap: { value: glassesTex } },
+    vertexShader: depthGLSL + /* glsl */ `
       varying vec2 vUv;
       varying vec3 vN;
-      // Head-and-shoulders relief in image coordinates (y down).
-      float dome(vec2 p, vec2 c, vec2 r) {
-        vec2 q = (p - c) / r;
-        return sqrt(max(0.0, 1.0 - dot(q, q)));
-      }
-      float depthAt(vec2 uv) {
-        vec2 p = vec2(uv.x, 1.0 - uv.y);
-        float head = dome(p, vec2(0.5, 0.40), vec2(0.34, 0.31));
-        float shoulders = 0.62 * dome(p, vec2(0.5, 1.0), vec2(0.47, 0.40));
-        float nose = 0.16 * exp(-dot((p - vec2(0.5, 0.47)) / 0.06, (p - vec2(0.5, 0.47)) / 0.06));
-        return max(head, shoulders) + nose;
-      }
       void main() {
         vUv = uv;
         float e = 0.004;
-        float d = depthAt(uv);
-        float dx = depthAt(uv + vec2(e, 0.0)) - depthAt(uv - vec2(e, 0.0));
-        float dy = depthAt(uv + vec2(0.0, e)) - depthAt(uv - vec2(0.0, e));
-        vN = normalize(normalMatrix * normalize(vec3(-dx * 18.0, -dy * 18.0, 1.0)));
-        vec3 pos = position + vec3(0.0, 0.0, d * relief);
-        gl_Position = projectionMatrix * modelViewMatrix * vec4(pos, 1.0);
+        float d = D(uv);
+        float dx = D(uv + vec2(e, 0.0)) - D(uv - vec2(e, 0.0));
+        float dy = D(uv + vec2(0.0, e)) - D(uv - vec2(0.0, e));
+        vN = normalize(normalMatrix * normalize(vec3(-dx * 14.0, -dy * 14.0, 1.0)));
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(position + vec3(0.0, 0.0, d * relief), 1.0);
+      }
+    `,
+    fragmentShader: /* glsl */ `
+      uniform sampler2D map;
+      uniform sampler2D glassesMap;
+      uniform vec3 light, gold, blue;
+      uniform float fade, baseFade;
+      varying vec2 vUv;
+      varying vec3 vN;
+      void main() {
+        vec4 c = texture2D(map, vUv);
+        float a = c.a * smoothstep(0.0, baseFade, vUv.y);
+        vec3 n = normalize(vN);
+        float key = max(dot(n, normalize(light)), 0.0);
+        float rim = pow(1.0 - max(n.z, 0.0), 2.2);
+        vec3 col = pow(c.rgb, vec3(0.88)) * (1.06 + 0.26 * key);   // lift the shadows, never darken
+        col += gold * 0.1 * pow(key, 10.0) * a;
+        col += blue * 0.45 * rim * a;                                // rim light outlines hair and suit
+        // The frames cast a soft shadow on the face, offset away from the light.
+        vec2 sh = -normalize(light).xy * 0.012;
+        float shadow = texture2D(glassesMap, vUv + sh).a * 0.6
+                     + texture2D(glassesMap, vUv + sh * 1.8).a * 0.4;
+        col *= 1.0 - 0.38 * shadow;
+        gl_FragColor = vec4(col, a * fade);
+      }
+    `,
+  });
+
+  const glassesMat = new ShaderMaterial({
+    transparent: true,
+    depthWrite: false,
+    uniforms: { ...shared, map: { value: glassesTex }, lift: { value: 0.07 } },
+    vertexShader: depthGLSL + /* glsl */ `
+      uniform float lift;
+      varying vec2 vUv;
+      varying vec3 vN;
+      void main() {
+        vUv = uv;
+        // The frame front is a gently curved plane resting on the nose; toward the
+        // ears the arms fall back onto the head.
+        float bridge = D(vec2(0.5, EYE_V));
+        float dxc = uv.x - 0.5;
+        float front = bridge * 0.97 - 2.4 * dxc * dxc;
+        float d = max(D(uv) + 0.02, front) + lift;
+        vN = normalize(normalMatrix * normalize(vec3(dxc * 4.8, 0.0, 1.0)));
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(position + vec3(0.0, 0.0, d * relief), 1.0);
       }
     `,
     fragmentShader: /* glsl */ `
       uniform sampler2D map;
       uniform vec3 light;
-      uniform vec3 gold;
-      uniform vec3 blue;
       uniform float fade;
-      uniform float baseFade;
       varying vec2 vUv;
       varying vec3 vN;
       void main() {
         vec4 c = texture2D(map, vUv);
-        // The avatar image carries its own cut-out alpha (background removed).
-        float a = c.a * smoothstep(0.0, baseFade, vUv.y); // soften the bottom edge
         vec3 n = normalize(vN);
-        float key = max(dot(n, normalize(light)), 0.0);
-        float rim = pow(1.0 - max(n.z, 0.0), 2.2);
-        vec3 col = pow(c.rgb, vec3(0.88)) * (1.1 + 0.2 * key);   // lift the shadows, never darken
-        col += gold * 0.1 * pow(key, 10.0) * a;              // gold highlight that follows the pointer
-        col += blue * 0.45 * rim * a;                    // rim light outlines hair and suit                    // cool rim, like a second channel
-        gl_FragColor = vec4(col, a * fade);
+        vec3 l = normalize(light);
+        float spec = pow(max(dot(reflect(-l, n), vec3(0.0, 0.0, 1.0)), 0.0), 90.0);
+        vec3 col = c.rgb + vec3(1.0, 0.96, 0.85) * spec * 0.45;  // small glint on the frames
+        gl_FragColor = vec4(col, c.a * fade);
       }
     `,
   });
-  const avatar = new Mesh(new PlaneGeometry(1, 1, 180, 260), avatarMat);
+
+  const fine = window.innerWidth >= 700;
+  const avatar = new Mesh(new PlaneGeometry(1, 1, fine ? 200 : 120, fine ? 300 : 180), faceMat);
+  const glasses = new Mesh(new PlaneGeometry(1, 1, fine ? 160 : 100, fine ? 240 : 150), glassesMat);
+  avatar.renderOrder = 1;
+  glasses.renderOrder = 2;
+  avatar.add(glasses);
   scene.add(avatar);
+  const avatarMat = { uniforms: shared };
 
   /* ── Double helix ───────────────────────────────────────── */
   const helix = new Group();
@@ -147,7 +200,7 @@ function start() {
   helix.add(spin);
   helix.rotation.z = -0.62;
   helix.position.set(0.4, 0.3, -4.2);
-  scene.add(helix);
+  backScene.add(helix);
 
   /* ── Fluorescent specks ─────────────────────────────────── */
   const small = window.innerWidth < 700;
@@ -167,7 +220,7 @@ function start() {
   specksGeo.setAttribute("seed", new Float32BufferAttribute(seeds, 1));
   const specksMat = new ShaderMaterial({
     transparent: true, depthWrite: false, blending: AdditiveBlending,
-    uniforms: { time: { value: 0 }, pr: { value: renderer.getPixelRatio() } },
+    uniforms: { time: { value: 0 }, pr: { value: backRenderer.getPixelRatio() } },
     vertexShader: /* glsl */ `
       uniform float time; uniform float pr;
       attribute float seed; attribute vec3 color;
@@ -192,26 +245,27 @@ function start() {
       }
     `,
   });
-  scene.add(new Points(specksGeo, specksMat));
+  backScene.add(new Points(specksGeo, specksMat));
 
   /* ── Layout ─────────────────────────────────────────────── */
   let viewH = 1, viewW = 1, baseY = 0;
   function layout() {
     const w = canvas.clientWidth, h = canvas.clientHeight;
     renderer.setSize(w, h, false);
+    backRenderer.setSize(w, h, false);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
     viewH = 2 * camera.position.z * Math.tan((camera.fov * Math.PI) / 360);
     viewW = viewH * camera.aspect;
     // The bust rises from the bottom edge and fills most of the height.
-    const narrow = w < 760 && h > w;
+    const narrow = h > w * 1.15;   // phones and upright tablets use the stacked layout
     let height = viewH * (narrow ? 0.6 : 0.8);
     let width = height * aspect;
     if (width > viewW * 0.94) { width = viewW * 0.94; height = width / aspect; }
     avatar.scale.set(width, height, 1);
     baseY = -viewH / 2 + height / 2 - height * 0.08; // hide the bust's rounded base
     avatar.position.set(0, baseY, 0);
-    avatarMat.uniforms.relief.value = height * 0.12;
+    avatarMat.uniforms.relief.value = height * 0.2;
     avatarMat.uniforms.baseFade.value = narrow ? 0.2 : 0.06;
     helix.scale.setScalar(narrow ? 0.72 : 1);
     if (reduceMotion) render();
@@ -245,8 +299,8 @@ function start() {
     const ease = reduceMotion ? 1 : 0.06;
     current.lerp(target, ease);
 
-    avatar.rotation.y = current.x * 0.32;
-    avatar.rotation.x = -current.y * 0.14;
+    avatar.rotation.y = current.x * 0.38;
+    avatar.rotation.x = -current.y * 0.16;
     avatar.position.z = -scrollP * 1.5;
     avatar.position.y = baseY - scrollP * 0.4;
     avatarMat.uniforms.fade.value = 1 - scrollP * 0.85;
@@ -260,6 +314,7 @@ function start() {
     camera.position.x = current.x * 0.35;
     camera.position.y = current.y * 0.2 - scrollP * 0.8;
     camera.lookAt(0, -scrollP * 0.8, 0);
+    backRenderer.render(backScene, camera);
     renderer.render(scene, camera);
   }
 
