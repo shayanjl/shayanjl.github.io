@@ -3,71 +3,399 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Shayan Jalali - Bioinformatics &amp; Computational Biology</title>
-  <meta name="description" content="Portfolio of Shayan Jalali - bioinformatics, systems biology, mathematical modeling, and machine learning for biomedical research." />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>🧬</text></svg>">
+  <title>Shayan Jalali · Computational Biologist</title>
+  <meta name="description" content="Shayan Jalali, computational biologist and Project Researcher at the University of Turku. Single-cell and bulk transcriptomics, ODE modelling and machine learning for biomarkers." />
+  <meta name="theme-color" content="#020C1B" />
+  <link rel="canonical" href="https://shayanjl.github.io/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Shayan Jalali · Computational Biologist" />
+  <meta property="og:description" content="Single-cell and bulk transcriptomics, ODE modelling and machine learning for biomarkers." />
+  <meta property="og:url" content="https://shayanjl.github.io/" />
+  <meta property="og:image" content="https://shayanjl.github.io/assets/img/profile.jpg" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/avatar/avatar-front.webp">
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="assets/react/portfolio-hero.css">
 </head>
 <body>
+  <!--
+  THESIS: The scientist under the microscope. His avatar sits at the centre of a dark
+  fluorescence field, name set huge behind him; refuses the text-left, photo-right hero.
+  OWN-WORLD: near-black stage #02050B, gold channel #F0BC00 for type and highlights, blue
+  channel #4FC3F7 for the second signal, mono readouts, scale bars, bio-line icons.
+  STORY: who he is (computational biologist, Turku) -> what he works on -> proof (projects,
+  papers, figures, references) -> contact.
+  FIRST VIEWPORT: giant name behind, bust rising from the bottom edge, role and actions
+  bottom-left, stage readout and channels bottom-right; primary action "See my work".
+  FORM: pinned by the user (immersive 3D portfolio, avatar centred).
+  -->
 
-  <div id="portfolio-hero-root"></div>
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <symbol id="i-microscope" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path stroke="currentColor" d="M7.6 6.9l3.3-3.3 3.6 3.6-3.3 3.3z"/><path stroke="currentColor" d="M10.4 11.2l1.4 1.4"/><path stroke="currentColor" d="M14.4 9.4a5.6 5.6 0 0 1-2.2 9.6"/><path stroke="currentColor" d="M5 21h14"/><path stroke="currentColor" d="M6.5 16h6.5"/><path style="stroke:var(--icon-accent)" d="M8.2 13.9h2.8"/></symbol>
+  <symbol id="i-dna" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path stroke="currentColor" d="M7 3c0 5 10 4 10 9s-10 4-10 9"/><path stroke="currentColor" d="M17 3c0 5-10 4-10 9s10 4 10 9"/><path style="stroke:var(--icon-accent)" d="M9.2 4.9h5.6M9.2 10.2h5.6M9.2 13.8h5.6M9.2 19.1h5.6"/></symbol>
+  <symbol id="i-flask" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path stroke="currentColor" d="M9 3h6"/><path stroke="currentColor" d="M10 3v6.2L5.2 17.8A2.1 2.1 0 0 0 7 21h10a2.1 2.1 0 0 0 1.8-3.2L14 9.2V3"/><path stroke="currentColor" d="M7.4 15h9.2"/><circle style="fill:var(--icon-accent)" stroke="none" cx="10.4" cy="18" r="1.1"/><circle style="fill:var(--icon-accent)" stroke="none" cx="13.9" cy="17.3" r="0.8"/><circle style="fill:var(--icon-accent)" stroke="none" cx="12.6" cy="12.2" r="0.7"/></symbol>
+  <symbol id="i-paper" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path stroke="currentColor" d="M14.5 3H7a1.5 1.5 0 0 0-1.5 1.5v15A1.5 1.5 0 0 0 7 21h10a1.5 1.5 0 0 0 1.5-1.5V7z"/><path stroke="currentColor" d="M14.5 3v4h4"/><path stroke="currentColor" d="M8.5 8h3.5"/><path style="stroke:var(--icon-accent)" d="M8 17.5h1.4l1.3-4.5 1.6 3 1.5-5.5 1.6 7H16"/></symbol>
+  <symbol id="i-trace" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path stroke="currentColor" d="M3 20.5h18"/><path stroke="currentColor" d="M3 19c1.6 0 2-9 3.5-9S8.2 19 10 19s2-14 3.5-14S15.2 19 17 19s1.6-6 2.6-6S21 19 21 19"/><path style="stroke:var(--icon-accent)" d="M5 19c1.4 0 1.8-5 3-5s1.6 5 3 5 1.8-8 3-8 1.6 8 3 8"/></symbol>
+  <symbol id="i-quote" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path stroke="currentColor" d="M4.5 4.5h15A1.5 1.5 0 0 1 21 6v9.5a1.5 1.5 0 0 1-1.5 1.5H10l-4.5 3.5V17h-1A1.5 1.5 0 0 1 3 15.5V6a1.5 1.5 0 0 1 1.5-1.5z"/><circle style="fill:var(--icon-accent)" stroke="none" cx="8" cy="10.8" r="1.2"/><circle style="fill:var(--icon-accent)" stroke="none" cx="12" cy="10.8" r="1.2"/><circle style="fill:var(--icon-accent)" stroke="none" cx="16" cy="10.8" r="1.2"/></symbol>
+  <symbol id="i-photo" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect stroke="currentColor" x="3" y="4.5" width="18" height="15" rx="2"/><path stroke="currentColor" d="M3.5 17l5-5.5 4 4.2 2.5-2.7 5.5 5.5"/><circle style="fill:var(--icon-accent)" stroke="none" cx="16.2" cy="8.8" r="1.7"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect stroke="currentColor" x="3" y="5.5" width="18" height="13" rx="2"/><path stroke="currentColor" d="M3.6 7l8.4 6.2L20.4 7"/><circle style="fill:var(--icon-accent)" stroke="none" cx="19" cy="5.5" r="2.6"/></symbol>
+  <symbol id="i-cv" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path stroke="currentColor" d="M14.5 3H7a1.5 1.5 0 0 0-1.5 1.5v15A1.5 1.5 0 0 0 7 21h10a1.5 1.5 0 0 0 1.5-1.5V7z"/><path stroke="currentColor" d="M14.5 3v4h4"/><path style="stroke:var(--icon-accent)" d="M12 10.5v6.5M9.2 14.4 12 17.2l2.8-2.8"/></symbol>
+  <symbol id="i-linkedin" viewBox="0 0 24 24"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.23 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.46c.98 0 1.77-.77 1.77-1.73V1.73C24 .77 23.21 0 22.23 0z"/></symbol>
+  <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></symbol>
+  <symbol id="i-orcid" viewBox="0 0 24 24"><path fill="currentColor" d="M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zM7.369 4.378c.525 0 .947.431.947.947s-.422.947-.947.947a.95.95 0 0 1-.947-.947c0-.525.422-.947.947-.947zm-.722 3.038h1.444v10.041H6.647V7.416zm3.562 0h3.9c3.712 0 5.344 2.653 5.344 5.025 0 2.578-2.016 5.025-5.325 5.025h-3.919V7.416zm1.444 1.303v7.444h2.297c3.272 0 4.022-2.484 4.022-3.722 0-2.016-1.284-3.722-4.097-3.722h-2.222z"/></symbol>
+  <symbol id="i-youtube" viewBox="0 0 24 24"><path fill="currentColor" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></symbol>
+  <symbol id="i-whatsapp" viewBox="0 0 24 24"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path fill="currentColor" d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"/></symbol>
+</svg>
+
+
+  <a class="skip-link" href="#about">Skip to content</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#home" aria-label="Shayan Jalali, back to top">
+        <span class="brand-mark" aria-hidden="true">SJ</span>
+        <span class="brand-name">Shayan Jalali</span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#publications">Publications</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a class="btn btn-gold btn-sm topbar-cv" href="ShayanJL.pdf" target="_blank" rel="noopener">CV</a>
+      <button type="button" class="menu-btn" aria-expanded="false" aria-label="Open menu"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <section class="hero" id="home" data-hero data-avatar="assets/avatar/avatar-front.webp" aria-label="Introduction">
+    <h1 class="hero-name"><span>Shayan</span> <span>Jalali</span></h1>
+    <canvas id="stage" aria-hidden="true"></canvas>
+    <img class="hero-fallback" src="assets/avatar/avatar-front.webp" alt="Portrait of Shayan Jalali" width="724" height="1112" />
+
+    <nav class="orbit" aria-label="Sections">
+      <ul>
+      <li class="orbit-item is-left" style="--x:-0.766;--y:-0.643;--i:0">
+        <a href="#about"><span class="orbit-dot"><svg aria-hidden="true"><use href="#i-microscope"/></svg></span><span class="orbit-label">About</span></a>
+      </li>
+      <li class="orbit-item is-left" style="--x:-0.966;--y:-0.259;--i:1">
+        <a href="#experience"><span class="orbit-dot"><svg aria-hidden="true"><use href="#i-dna"/></svg></span><span class="orbit-label">Experience</span></a>
+      </li>
+      <li class="orbit-item is-left" style="--x:-0.985;--y:0.174;--i:2">
+        <a href="#projects"><span class="orbit-dot"><svg aria-hidden="true"><use href="#i-flask"/></svg></span><span class="orbit-label">Projects</span></a>
+      </li>
+      <li class="orbit-item is-left" style="--x:-0.819;--y:0.574;--i:3">
+        <a href="#publications"><span class="orbit-dot"><svg aria-hidden="true"><use href="#i-paper"/></svg></span><span class="orbit-label">Publications</span></a>
+      </li>
+      <li class="orbit-item is-right" style="--x:0.766;--y:-0.643;--i:4">
+        <a href="#illustrations"><span class="orbit-dot"><svg aria-hidden="true"><use href="#i-trace"/></svg></span><span class="orbit-label">Figures</span></a>
+      </li>
+      <li class="orbit-item is-right" style="--x:0.966;--y:-0.259;--i:5">
+        <a href="#testimonials"><span class="orbit-dot"><svg aria-hidden="true"><use href="#i-quote"/></svg></span><span class="orbit-label">References</span></a>
+      </li>
+      <li class="orbit-item is-right" style="--x:0.985;--y:0.174;--i:6">
+        <a href="#gallery"><span class="orbit-dot"><svg aria-hidden="true"><use href="#i-photo"/></svg></span><span class="orbit-label">Photos</span></a>
+      </li>
+      <li class="orbit-item is-right" style="--x:0.819;--y:0.574;--i:7">
+        <a href="#contact"><span class="orbit-dot"><svg aria-hidden="true"><use href="#i-mail"/></svg></span><span class="orbit-label">Contact</span></a>
+      </li>
+      </ul>
+    </nav>
+
+    <div class="hero-intro">
+      <p class="hero-role">Computational biologist</p>
+      <p class="hero-lead">Project Researcher at the University of Turku. I analyse single-cell and bulk transcriptomic data, build mathematical models of disease and use machine learning to find biomarkers.</p>
+      <div class="hero-actions">
+        <a class="btn btn-gold" href="#projects">See my work</a>
+        <a class="btn btn-line" href="ShayanJL.pdf" target="_blank" rel="noopener"><svg class="btn-icon" aria-hidden="true"><use href="#i-cv"/></svg>Download CV</a>
+      </div>
+    </div>
+
+    <div class="hero-stage" aria-hidden="true">
+      <ul class="channels">
+        <li><span class="ch-dot ch-gold"></span>CH1 · Single-cell</li>
+        <li><span class="ch-dot ch-blue"></span>CH2 · Modelling</li>
+        <li><span class="ch-dot ch-white"></span>CH3 · Machine learning</li>
+      </ul>
+      <dl class="readout">
+        <div><dt>X</dt><dd data-stage-x>+000.0</dd></div>
+        <div><dt>Y</dt><dd data-stage-y>+000.0</dd></div>
+        <div><dt>OBJ</dt><dd>40×</dd></div>
+      </dl>
+      <div class="scalebar"><span></span>Turku · 60.45° N</div>
+    </div>
+  </section>
 
   <main>
 
-    <!-- ============================================================
-         ABOUT
-    ============================================================ -->
-    <section class="section" id="about">
+    <section class="section" id="about" aria-labelledby="about-title">
       <div class="container">
-        <p class="section-eyebrow">01 - About</p>
-        <h2 class="section-title">Who I am</h2>
-        <div class="about-body reveal">
-          <p>I am a computational biologist working at the intersection of bioinformatics, biotechnology, and quantitative biology. I develop reproducible computational pipelines, analyze complex biological datasets, and apply statistical, machine learning, and modeling approaches to study biological systems. My interests include multi-omics data analysis, biomarker discovery, systems biology, and computational methods for advancing biomedical research and biotechnology applications.</p>
+        <div class="section-head"><svg class="section-icon" aria-hidden="true"><use href="#i-microscope"/></svg><h2 class="section-title" id="about-title">About me</h2></div>
+        <div class="about-grid">
+          <div class="about-body reveal">
+            <p>I'm a computational biologist. I study disease with sequencing data, mathematical models and machine learning. My work so far covers how leukaemia disrupts red blood cell production and which blood markers could flag gastric cancer early.</p>
+            <p>Since December 2026 I've been a Project Researcher at the <strong>University of Turku</strong> in Finland, analysing single-cell data from zebrafish in Prof. Jan Kaslin's lab.</p>
+          </div>
+          <ul class="focus-list reveal" aria-label="Research focus">
+            <li>
+              <h3>Single-cell and bulk transcriptomics</h3>
+              <p>Preprocessing, clustering, differential expression and pathway analysis in R and Python.</p>
+            </li>
+            <li>
+              <h3>Mathematical modelling</h3>
+              <p>ODE models in Julia, with global sensitivity analysis (Sobol, Morris, VARS).</p>
+            </li>
+            <li>
+              <h3>Biomarkers and machine learning</h3>
+              <p>Public GEO and TCGA data, feature selection, and classifiers tested on external datasets.</p>
+            </li>
+          </ul>
         </div>
       </div>
     </section>
-
-    <!-- ============================================================
-         GALLERY - graduation photos auto-scroll slider
-    ============================================================ -->
-    <section class="section" id="gallery">
+    <section class="section" id="experience" aria-labelledby="experience-title">
       <div class="container">
-        <p class="section-eyebrow">02 - Gallery</p>
-        <h2 class="section-title">Photos</h2>
+        <div class="section-head"><svg class="section-icon" aria-hidden="true"><use href="#i-dna"/></svg><h2 class="section-title" id="experience-title">Experience</h2></div>
+        <div class="cv-grid">
+          <ol class="timeline reveal" aria-label="Research experience">
+            <li class="timeline-item is-current">
+              <p class="timeline-date">Dec 2026 – now</p>
+              <h3>Project Researcher <span>· University of Turku, Finland</span></h3>
+              <p>Single-cell analysis of zebrafish datasets in Prof. Jan Kaslin's lab.</p>
+            </li>
+            <li class="timeline-item">
+              <p class="timeline-date">Feb – Sep 2025</p>
+              <h3>Visiting Scientist, Erasmus+ <span>· RCSI, Dublin</span></h3>
+              <p>My MSc thesis with Dr. Marc Sturrock. I built ODE models in Julia of how AML disrupts nurse macrophages and erythroblastic islands, used global sensitivity analysis to find five key regulators, and ran more than 50 treatment simulations.</p>
+            </li>
+            <li class="timeline-item">
+              <p class="timeline-date">Oct 2023 – Feb 2025</p>
+              <h3>Graduate Teaching Assistant and Research Trainee <span>· UPO CAAD Center, Novara</span></h3>
+              <p>Analysed more than 10 transcriptomic datasets from GEO and TCGA to find and validate biomarkers. I also gave tutorials on modelling and data analysis to students.</p>
+            </li>
+            <li class="timeline-item">
+              <p class="timeline-date">2022 – 2023</p>
+              <h3>Laboratory Assistant, PCR Diagnostics <span>· Golestan Hospital, Tehran</span></h3>
+              <p>Volunteered in the PCR lab during COVID-19, preparing samples and helping with diagnostics.</p>
+            </li>
+          </ol>
+          <div class="education reveal">
+            <h3 class="education-title">Education</h3>
+            <ul>
+              <li>
+                <p class="timeline-date">2023 – 2026</p>
+                <p class="education-degree">MSc in Medical Biotechnologies</p>
+                <p class="education-place">Università del Piemonte Orientale, Novara · 105/110</p>
+              </li>
+              <li>
+                <p class="timeline-date">2019 – 2023</p>
+                <p class="education-degree">BSc in Cellular and Molecular Biology, Biotechnology</p>
+                <p class="education-place">IAU, Ahvaz, Iran</p>
+              </li>
+            </ul>
+            <a class="btn btn-outline btn-sm" href="ShayanJL.pdf" target="_blank" rel="noopener"><svg class="btn-icon" aria-hidden="true"><use href="#i-cv"/></svg>Full CV (PDF)</a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="section" id="projects" aria-labelledby="projects-title">
+      <div class="container">
+        <div class="section-head"><svg class="section-icon" aria-hidden="true"><use href="#i-flask"/></svg><h2 class="section-title" id="projects-title">Projects</h2></div>
+        <div class="grid grid-3">
 
-        <div class="slider-wrap reveal">
-          <!-- Main crossfade panel -->
-          <div class="slider-card graduation-slider" id="gallery-card">
-            <div class="slider" id="gallery-slider">
-              <img src="./assets/img/gallery/graduation5.webp" alt="Shayan at graduation 1" class="slide active" />
-              <img src="./assets/img/gallery/graduation4.webp" alt="Shayan at graduation 2" class="slide" />
-              <img src="./assets/img/gallery/graduation3.webp" alt="Shayan at graduation 3" class="slide" />
-              <img src="./assets/img/gallery/graduation2.webp" alt="Shayan at graduation 4" class="slide" />
-              <img src="./assets/img/gallery/graduation1.webp" alt="Shayan at graduation 5" class="slide" />
+          <article class="project-card reveal">
+            <div class="project-img-wrap">
+              <img src="assets/img/project/ShayanMasterThesis.webp" width="960" height="960" decoding="async" alt="Master Thesis project" loading="lazy" />
             </div>
-            <div class="slider-progress"><span class="slider-progress-bar" id="gallery-progress"></span></div>
+            <div class="project-body">
+              <h3>Mathematical Modelling of Nurse Macrophage-Driven Erythropoiesis Disruption in AML</h3>
+              <p>My MSc thesis. ODE models in Julia of how AML disrupts red blood cell production, with global sensitivity analysis to find the regulators that matter most.</p>
+              <div class="project-links">
+                <a class="btn btn-outline btn-sm" href="https://shayanjl.github.io/MasterThesis/ShayanMasterThesis.pdf" target="_blank" rel="noopener">Full thesis</a>
+                <a class="btn btn-ghost btn-sm" href="https://shayanjl.github.io/MasterThesis/AbstractShayanMasterThesis.pdf" target="_blank" rel="noopener">Abstract</a>
+                <a class="btn btn-ghost btn-sm" href="https://github.com/shayanjl/erythropoiesis_model_ShayanJL" target="_blank" rel="noopener">Model code</a>
+                <a class="btn btn-ghost btn-sm" href="https://github.com/shayanjl/VARS-GSA" target="_blank" rel="noopener">Sensitivity analysis code</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card reveal">
+            <div class="project-img-wrap">
+              <img src="assets/img/project/biolionaire-code-empire.webp" width="358" height="576" decoding="async" alt="BioLionaire Code Empire book cover" loading="lazy" />
+            </div>
+            <div class="project-body">
+              <h3>BioLionaire Scientist: Volume 6 – Code Empire</h3>
+              <p>A book I co-wrote on computational biology, bioinformatics, genomics and AI in biotech, including the business side.</p>
+              <div class="project-links">
+                <a class="btn btn-outline btn-sm" href="https://a.co/d/0g8BhKlL" target="_blank" rel="noopener">Amazon</a>
+                <a class="btn btn-ghost btn-sm" href="https://github.com/shayanjl/The-TechBio-Code-Repository" target="_blank" rel="noopener">Code</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card reveal">
+            <div class="project-img-wrap">
+              <img src="assets/img/project/sir-model-africa.webp" width="960" height="640" decoding="async" alt="SIR epidemic simulation West Africa" loading="lazy" />
+            </div>
+            <div class="project-body">
+              <h3>SIR Epidemic Simulation (EVD in West Africa)</h3>
+              <p>An Ebola outbreak simulation in Julia using the SIR model. You can change the parameters, plot the epidemic curves and export a GIF.</p>
+              <div class="project-links">
+                <a class="btn btn-outline btn-sm" href="https://github.com/shayanjl/sir_model_africa" target="_blank" rel="noopener">Code</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card reveal">
+            <div class="project-img-wrap">
+              <img src="assets/img/project/gastric-ml.webp" width="960" height="960" decoding="async" alt="Gastric cancer machine learning" loading="lazy" />
+            </div>
+            <div class="project-body">
+              <h3>Peritoneal Metastasis Prediction in Gastric Cancer</h3>
+              <p>Compared six machine learning models on clinical data, such as lymph node status, invasion depth and inflammatory markers, to predict peritoneal metastasis.</p>
+              <div class="project-links">
+                <a class="btn btn-outline btn-sm" href="https://doi.org/10.1101/2025.04.11.25325702" target="_blank" rel="noopener">Preprint</a>
+                <a class="btn btn-ghost btn-sm" href="https://github.com/shayanjl/Gastric-Cancer-peritoneal-metastasis-ML" target="_blank" rel="noopener">Code</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card reveal">
+            <div class="project-img-wrap">
+              <img src="assets/img/project/scrna.webp" width="960" height="960" decoding="async" alt="Single-cell RNA-seq pipelines" loading="lazy" />
+            </div>
+            <div class="project-body">
+              <h3>Single-cell RNA-seq Pipelines</h3>
+              <p>Preprocessing, clustering and differential expression of scRNA-seq data with Seurat and Scanpy, followed by pathway enrichment and network analysis.</p>
+              <div class="project-links">
+                <a class="btn btn-outline btn-sm" href="https://github.com/shayanjl/scRNAseq_data_analysis" target="_blank" rel="noopener">Code</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card reveal">
+            <div class="project-img-wrap">
+              <img src="assets/img/project/gastric-cancer-5-mirna-signature.webp" width="960" height="960" decoding="async" alt="5-miRNA gastric cancer signature" loading="lazy" />
+            </div>
+            <div class="project-body">
+              <h3>5-miRNA Signature for Early Detection of Gastric Cancer</h3>
+              <p>Five blood miRNAs that could help detect gastric cancer early, checked with machine learning. The preprint is under peer review.</p>
+              <div class="project-links">
+                <a class="btn btn-outline btn-sm" href="https://www.preprints.org/manuscript/202510.1162" target="_blank" rel="noopener">Preprint</a>
+                <a class="btn btn-ghost btn-sm" href="https://github.com/shayanjl/Genomic_Analysis_and_Biomarker_Discovery" target="_blank" rel="noopener">Code</a>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+    <section class="section" id="publications" aria-labelledby="publications-title">
+      <div class="container">
+        <div class="section-head"><svg class="section-icon" aria-hidden="true"><use href="#i-paper"/></svg><h2 class="section-title" id="publications-title">Publications</h2></div>
+        <div class="pub-list">
+
+          <div class="pub-item reveal">
+            <div class="pub-meta">
+              <span class="pub-year">2025–26</span>
+              <span class="pub-status status-review">Under Review</span>
+            </div>
+            <div class="pub-content">
+              <p class="pub-title">Remodeling of nurse macrophages and erythroblastic islands contributes to the loss of bone marrow erythropoiesis in acute myeloid leukemia</p>
+              <p class="pub-authors">Mosteo, …, Sturrock, M., Jalali, S., Lo Celso, C., &amp; Duarte, D.*</p>
+              <p class="pub-venue">Manuscript under review</p>
+            </div>
+          </div>
+
+          <div class="pub-item reveal">
+            <div class="pub-meta">
+              <span class="pub-year">2025</span>
+              <span class="pub-status status-preprint">Preprint</span>
+            </div>
+            <div class="pub-content">
+              <p class="pub-title">From tumor pathways to blood signature: A machine-learning-validated 5-miRNA signature for the early detection of gastric cancer</p>
+              <p class="pub-authors">Hassani, S., Momeni, M., Siahtiri, M., Massahi, S., Jalali, S., Salehi, S., &amp; Gholaminejad, A.*</p>
+              <p class="pub-venue">Preprints.org · Under review</p>
+              <a class="pub-link" href="https://www.preprints.org/manuscript/202510.1162" target="_blank" rel="noopener">Read the preprint <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+
+          <div class="pub-item reveal">
+            <div class="pub-meta">
+              <span class="pub-year">2025</span>
+              <span class="pub-status status-preprint">Preprint</span>
+            </div>
+            <div class="pub-content">
+              <p class="pub-title">Peritoneal metastasis prediction in gastric cancer: A machine learning approach</p>
+              <p class="pub-authors">Jalali, S., Dadkhah, K., &amp; Mirsaeid Ghazi, M.</p>
+              <p class="pub-venue">medRxiv · Under review</p>
+              <a class="pub-link" href="https://doi.org/10.1101/2025.04.11.25325702" target="_blank" rel="noopener">Read the preprint <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+
+          <div class="pub-item reveal">
+            <div class="pub-meta">
+              <span class="pub-year">2026</span>
+              <span class="pub-status status-published">Published</span>
+            </div>
+            <div class="pub-content">
+              <p class="pub-title">BioLionaire Scientist: Volume 6 – Code Empire</p>
+              <p class="pub-authors">Jabbarzadeh Kaboli, P., Jalali, S., Mohammadalizadeh Rami, S., &amp; Salahi, S.</p>
+              <p class="pub-venue">OncoVanguard Media, LLC</p>
+              <a class="pub-link" href="https://a.co/d/0g8BhKlL" target="_blank" rel="noopener">See it on Amazon <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+
+          <div class="pub-item reveal">
+            <div class="pub-meta">
+              <span class="pub-year">2023</span>
+              <span class="pub-status status-published">Published</span>
+            </div>
+            <div class="pub-content">
+              <p class="pub-title">Investigating the use of nanobodies and biotechnology methods in cancer treatment</p>
+              <p class="pub-authors">Jalali, S.</p>
+              <p class="pub-venue">1st International Congress of Cancer Genomics, Tehran, Iran, May 3–5 2023</p>
+              <a class="pub-link" href="https://civilica.com/doc/1823184/" target="_blank" rel="noopener">Read the paper <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+    <section class="section" id="illustrations" aria-labelledby="illustrations-title">
+      <div class="container">
+        <div class="section-head"><svg class="section-icon" aria-hidden="true"><use href="#i-trace"/></svg><h2 class="section-title" id="illustrations-title">Scientific illustrations</h2></div>
+        <p class="section-desc">Figures and graphical abstracts I made for papers and presentations.</p>
+        <div class="slider-wrap reveal">
+          <div class="slider-card illustrations-slider" id="illus-card">
+            <div class="slider" id="illustrations-slider">
+              <img src="assets/img/figures/1.webp" alt="Workflow for finding gastric-cancer-specific blood miRNAs" decoding="async" class="slide active" />
+              <img src="assets/img/figures/2.webp" alt="Workflow for selecting and validating the biomarker panel" decoding="async" class="slide" />
+              <img src="assets/img/figures/3.webp" alt="Shared pathways between tumour tissue and blood miRNA targets" decoding="async" class="slide" />
+              <img src="assets/img/figures/4.webp" alt="Random forest learning curves with AUC above 90 percent" decoding="async" class="slide" />
+              <img src="assets/img/figures/5.webp" alt="Volcano plots of differential expression across four datasets" decoding="async" class="slide" />
+              <img src="assets/img/figures/6.webp" alt="Functional enrichment ranked by gene ratio" decoding="async" class="slide" />
+              <img src="assets/img/figures/7.webp" alt="Network of enriched pathways grouped by biological process" decoding="async" class="slide" />
+              <img src="assets/img/figures/ImportantFeatures.webp" alt="Feature importance for predicting peritoneal metastasis" decoding="async" class="slide" />
+              <img src="assets/img/figures/Measures.webp" alt="Performance of six classifiers across evaluation metrics" decoding="async" class="slide" />
+            </div>
+            <div class="slider-progress"><span class="slider-progress-bar" id="illus-progress"></span></div>
             <div class="slider-controls">
-              <button class="slider-btn prev" aria-label="Previous photo">&#8592;</button>
-              <div class="slider-dots" id="gallery-dots" role="tablist" aria-label="Gallery slides"></div>
-              <button class="slider-btn next" aria-label="Next photo">&#8594;</button>
+              <button type="button" class="slider-btn prev" aria-label="Previous figure"><span aria-hidden="true">&#8592;</span></button>
+              <div class="slider-dots" id="illus-dots" aria-label="Choose a figure"></div>
+              <button type="button" class="slider-btn next" aria-label="Next figure"><span aria-hidden="true">&#8594;</span></button>
             </div>
           </div>
         </div>
       </div>
     </section>
-
-    <!-- ============================================================
-         TESTIMONIALS
-    ============================================================ -->
-    <section class="section" id="testimonials">
+    <section class="section" id="testimonials" aria-labelledby="testimonials-title">
       <div class="container">
-        <p class="section-eyebrow">03 - Testimonials</p>
-        <h2 class="section-title">What colleagues say</h2>
-
+        <div class="section-head"><svg class="section-icon" aria-hidden="true"><use href="#i-quote"/></svg><h2 class="section-title" id="testimonials-title">What supervisors and mentors say</h2></div>
         <div class="grid grid-2">
           <article class="testimonial-card reveal">
             <p class="testimonial-quote">"Shayan stood out for his creativity,
@@ -112,250 +440,31 @@
         </div>
       </div>
     </section>
-
-    <!-- ============================================================
-         PROJECTS
-    ============================================================ -->
-    <section class="section" id="projects">
+    <section class="section" id="gallery" aria-labelledby="gallery-title">
       <div class="container">
-        <p class="section-eyebrow">04 - Projects</p>
-        <h2 class="section-title">Selected work</h2>
-
-        <div class="grid grid-3">
-
-          <article class="project-card reveal">
-            <div class="project-img-wrap">
-              <img src="assets/img/project/ShayanMasterThesis.jpg" alt="Master Thesis project" loading="lazy" />
-            </div>
-            <div class="project-body">
-              <h3>Mathematical Modelling of Nurse Macrophage-Driven Erythropoiesis Disruption in AML</h3>
-              <p>ODE-based modeling and global sensitivity analysis of AML-driven disruption of erythropoiesis, with biologically grounded hypothesis generation.</p>
-              <div class="project-links">
-                <a class="btn btn-outline btn-sm" href="https://shayanjl.github.io/MasterThesis/ShayanMasterThesis.pdf" target="_blank" rel="noopener">Full Thesis</a>
-                <a class="btn btn-ghost btn-sm" href="https://shayanjl.github.io/MasterThesis/AbstractShayanMasterThesis.pdf" target="_blank" rel="noopener">Abstract</a>
-                <a class="btn btn-ghost btn-sm" href="https://github.com/Shayanjl/erythropoiesis_model_ShayanJL" target="_blank" rel="noopener">Model Repo</a>
-                <a class="btn btn-ghost btn-sm" href="https://github.com/Shayanjl/VARS-GSA" target="_blank" rel="noopener">GSA Repo</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="project-card reveal">
-            <div class="project-img-wrap">
-              <img src="assets/img/project/biolionaire-code-empire.jpg" alt="BioLionaire Code Empire book cover" loading="lazy" />
-            </div>
-            <div class="project-body">
-              <h3>BioLionaire Scientist: Volume 6 – Code Empire</h3>
-              <p>Co-authored volume on computational biology, bioinformatics, genomics, AI applications, and biotechnology innovation and business strategy.</p>
-              <div class="project-links">
-                <a class="btn btn-outline btn-sm" href="https://a.co/d/0g8BhKlL" target="_blank" rel="noopener">Amazon</a>
-                <a class="btn btn-ghost btn-sm" href="https://github.com/Shayanjl/The-TechBio-Code-Repository" target="_blank" rel="noopener">Repo</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="project-card reveal">
-            <div class="project-img-wrap">
-              <img src="assets/img/project/sir-model-africa.jpg" alt="SIR epidemic simulation West Africa" loading="lazy" />
-            </div>
-            <div class="project-body">
-              <h3>SIR Epidemic Simulation (EVD in West Africa)</h3>
-              <p>Julia-based Ebola simulation with the SIR model, interactive parameter tuning, realistic epidemic curves, and optional GIF animation.</p>
-              <div class="project-links">
-                <a class="btn btn-outline btn-sm" href="https://github.com/Shayanjl/sir_model_africa" target="_blank" rel="noopener">Repo</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="project-card reveal">
-            <div class="project-img-wrap">
-              <img src="assets/img/project/gastric-ml.jpg" alt="Gastric cancer machine learning" loading="lazy" />
-            </div>
-            <div class="project-body">
-              <h3>Peritoneal Metastasis Prediction in Gastric Cancer</h3>
-              <p>Transcriptomics + ML for biomarker panels and peritoneal metastasis prediction; validated on external GEO datasets.</p>
-              <div class="project-links">
-                <a class="btn btn-outline btn-sm" href="https://doi.org/10.1101/2025.04.11.25325702" target="_blank" rel="noopener">Preprint</a>
-                <a class="btn btn-ghost btn-sm" href="https://github.com/Shayanjl/Gastric-Cancer-peritoneal-metastasis-ML" target="_blank" rel="noopener">Repo</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="project-card reveal">
-            <div class="project-img-wrap">
-              <img src="assets/img/project/scrna.jpg" alt="Single-cell RNA-seq pipelines" loading="lazy" />
-            </div>
-            <div class="project-body">
-              <h3>Single-cell RNA-seq Pipelines</h3>
-              <p>scRNA-seq preprocessing, clustering, and differential expression with Seurat/Scanpy; pathway enrichment and network analysis.</p>
-              <div class="project-links">
-                <a class="btn btn-outline btn-sm" href="https://github.com/Shayanjl/scRNAseq_data_analysis" target="_blank" rel="noopener">Repo</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="project-card reveal">
-            <div class="project-img-wrap">
-              <img src="assets/img/project/gastric-cancer-5-mirna-signature.jpg" alt="5-miRNA gastric cancer signature" loading="lazy" />
-            </div>
-            <div class="project-body">
-              <h3>5-miRNA Signature for Early Detection of Gastric Cancer</h3>
-              <p>ML-validated blood-based miRNA signature for early gastric cancer detection, published as a preprint and currently under peer review.</p>
-              <div class="project-links">
-                <a class="btn btn-outline btn-sm" href="https://www.preprints.org/manuscript/202510.1162" target="_blank" rel="noopener">Preprint</a>
-                <a class="btn btn-ghost btn-sm" href="https://github.com/Shayanjl/Bioinformatics_Genomic_Analysis_and_Biomarker_Discovery" target="_blank" rel="noopener">Repo</a>
-              </div>
-            </div>
-          </article>
-
-        </div>
+        <div class="section-head"><svg class="section-icon" aria-hidden="true"><use href="#i-photo"/></svg><h2 class="section-title" id="gallery-title">Photos</h2></div>
+        <ul class="gallery-grid reveal">
+          <li><img src="assets/img/gallery/graduation1.webp" alt="Shayan holding his diploma on a cobbled street at night" width="1024" height="1536" loading="lazy" decoding="async" /></li>
+          <li><img src="assets/img/gallery/graduation2.webp" alt="Shayan outside the UPO School of Medicine with a copy of BioLionaire Scientist" width="1024" height="1536" loading="lazy" decoding="async" /></li>
+          <li><img src="assets/img/gallery/graduation3.webp" alt="Shayan with a professor in academic dress at UPO" width="1024" height="1536" loading="lazy" decoding="async" /></li>
+                    <li><img src="assets/img/gallery/graduation5.webp" alt="Shayan with a colleague at a scientific event" width="1024" height="1536" loading="lazy" decoding="async" /></li>
+          <li><img src="assets/img/gallery/graduation4.webp" alt="Shayan and a friend wearing graduation laurel wreaths" width="1536" height="1024" loading="lazy" decoding="async" /></li>
+        </ul>
       </div>
     </section>
-
-    <!-- ============================================================
-         PUBLICATIONS
-    ============================================================ -->
-    <section class="section" id="publications">
+    <section class="section" id="contact" aria-labelledby="contact-title">
       <div class="container">
-        <p class="section-eyebrow">05 - Publications</p>
-        <h2 class="section-title">Scholarly Outputs</h2>
-
-        <div class="pub-list">
-
-          <div class="pub-item reveal">
-            <div class="pub-meta">
-              <span class="pub-year">2025–26</span>
-              <span class="pub-status status-review">Under Review</span>
-            </div>
-            <div class="pub-content">
-              <p class="pub-title">Remodeling of nurse macrophages and erythroblastic islands contributes to the loss of bone marrow erythropoiesis in acute myeloid leukemia</p>
-              <p class="pub-authors">Mosteo, …, Sturrock, M., Jalali, S., Lo Celso, C., &amp; Duarte, D.*</p>
-              <p class="pub-venue">Manuscript under review (anticipated 2025–2026)</p>
-            </div>
-          </div>
-
-          <div class="pub-item reveal">
-            <div class="pub-meta">
-              <span class="pub-year">2025</span>
-              <span class="pub-status status-preprint">Preprint</span>
-            </div>
-            <div class="pub-content">
-              <p class="pub-title">From tumor pathways to blood signature: A machine-learning-validated 5-miRNA signature for the early detection of gastric cancer</p>
-              <p class="pub-authors">Hassani, S., Momeni, M., Siahtiri, M., Massahi, S., Jalali, S., Salehi, S., &amp; Gholaminejad, A.*</p>
-              <p class="pub-venue">Preprints.org · Under review</p>
-              <a class="pub-link" href="https://www.preprints.org/manuscript/202510.1162" target="_blank" rel="noopener">View Preprint →</a>
-            </div>
-          </div>
-
-          <div class="pub-item reveal">
-            <div class="pub-meta">
-              <span class="pub-year">2025</span>
-              <span class="pub-status status-preprint">Preprint</span>
-            </div>
-            <div class="pub-content">
-              <p class="pub-title">Peritoneal metastasis prediction in gastric cancer: A machine learning approach</p>
-              <p class="pub-authors">Jalali, S., Dadkhah, K., &amp; Mirsaeid Ghazi, M.</p>
-              <p class="pub-venue">medRxiv · Under review</p>
-              <a class="pub-link" href="https://doi.org/10.1101/2025.04.11.25325702" target="_blank" rel="noopener">View Preprint →</a>
-            </div>
-          </div>
-
-          <div class="pub-item reveal">
-            <div class="pub-meta">
-              <span class="pub-year">2026</span>
-              <span class="pub-status status-published">Published</span>
-            </div>
-            <div class="pub-content">
-              <p class="pub-title">BioLionaire Scientist: Volume 6 – Code Empire</p>
-              <p class="pub-authors">Jabbarzadeh Kaboli, P., Jalali, S., Mohammadalizadeh Rami, S., &amp; Salahi, S.</p>
-              <p class="pub-venue">OncoVanguard Media, LLC</p>
-              <a class="pub-link" href="https://a.co/d/0g8BhKlL" target="_blank" rel="noopener">View on Amazon →</a>
-            </div>
-          </div>
-
-          <div class="pub-item reveal">
-            <div class="pub-meta">
-              <span class="pub-year">2023</span>
-              <span class="pub-status status-published">Published</span>
-            </div>
-            <div class="pub-content">
-              <p class="pub-title">Investigating the use of nanobodies and biotechnology methods in cancer treatment</p>
-              <p class="pub-authors">Jalali, S.</p>
-              <p class="pub-venue">1st International Congress of Cancer Genomics, Tehran, Iran, May 3–5 2023</p>
-              <a class="pub-link" href="https://civilica.com/doc/1823184/" target="_blank" rel="noopener">View Publication →</a>
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================================================
-         SCIENTIFIC ILLUSTRATIONS - auto-scroll slider
-    ============================================================ -->
-    <section class="section" id="illustrations">
-      <div class="container">
-        <p class="section-eyebrow">06 - Illustrations</p>
-        <h2 class="section-title">Scientific Illustrations</h2>
-        <p class="section-desc">Figures and graphical abstracts designed for research papers and presentations.</p>
-
-        <div class="slider-wrap reveal">
-          <div class="slider-card illustrations-slider" id="illus-card">
-            <div class="slider" id="illustrations-slider">
-              <img src="assets/img/figures/1.png" alt="Scientific figure 1" class="slide active" />
-              <img src="assets/img/figures/2.png" alt="Scientific figure 2" class="slide" />
-              <img src="assets/img/figures/3.png" alt="Scientific figure 3" class="slide" />
-              <img src="assets/img/figures/4.png" alt="Scientific figure 4" class="slide" />
-              <img src="assets/img/figures/5.png" alt="Scientific figure 5" class="slide" />
-              <img src="assets/img/figures/6.png" alt="Scientific figure 6" class="slide" />
-              <img src="assets/img/figures/7.png" alt="Scientific figure 7" class="slide" />
-              <img src="assets/img/figures/ImportantFeatures.png" alt="Analysis of important features" class="slide" />
-              <img src="assets/img/figures/Measures.png" alt="Performance measures plot" class="slide" />
-            </div>
-            <div class="slider-progress"><span class="slider-progress-bar" id="illus-progress"></span></div>
-            <div class="slider-controls">
-              <button class="slider-btn prev" aria-label="Previous figure">&#8592;</button>
-              <div class="slider-dots" id="illus-dots" role="tablist" aria-label="Illustration slides"></div>
-              <button class="slider-btn next" aria-label="Next figure">&#8594;</button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================================================
-         CONTACT
-    ============================================================ -->
-    <section class="section" id="contact">
-      <div class="container">
-        <p class="section-eyebrow">07 - Contact</p>
-        <h2 class="section-title">Get in touch</h2>
-        <p class="section-desc">Open to research collaborations, PhD opportunities, and interesting projects in computational biology.</p>
-
+        <div class="section-head"><svg class="section-icon" aria-hidden="true"><use href="#i-mail"/></svg><h2 class="section-title" id="contact-title">Get in touch</h2></div>
+        <p class="section-desc">I'm open to research collaborations, PhD positions and new projects in computational biology.</p>
         <div class="contact-grid reveal">
-          <a class="contact-link" href="mailto:shayanjalali.bioinformatics@gmail.com">
-            <span class="contact-icon" aria-hidden="true">@</span>Gmail
-          </a>
-          <a class="contact-link" href="https://www.linkedin.com/in/shayanjl" target="_blank" rel="noopener">
-            <span class="contact-icon" aria-hidden="true">in</span>LinkedIn
-          </a>
-          <a class="contact-link" href="https://github.com/Shayanjl" target="_blank" rel="noopener">
-            <span class="contact-icon" aria-hidden="true">&lt;/&gt;</span>GitHub
-          </a>
-          <a class="contact-link" href="https://orcid.org/0009-0005-3909-2920" target="_blank" rel="noopener">
-            <span class="contact-icon" aria-hidden="true">ID</span>ORCID
-          </a>
-          <a class="contact-link" href="https://youtube.com/@shayanjl" target="_blank" rel="noopener">
-            <span class="contact-icon" aria-hidden="true">▶</span>YouTube
-          </a>
-          <a class="contact-link" href="https://wa.me/message/OM3DBDl2O44DB1" target="_blank" rel="noopener">
-            <span class="contact-icon" aria-hidden="true">WA</span>WhatsApp
-          </a>
-          <a class="contact-link" href="https://x.com/shayanbiotech" target="_blank" rel="noopener">
-            <span class="contact-icon" aria-hidden="true">𝕏</span>X / Twitter
-          </a>
-          <a class="contact-link" href="https://shayanjl.github.io/" target="_blank" rel="noopener">
-            <span class="contact-icon" aria-hidden="true">🌐</span>Website
-          </a>
+          <a class="contact-link" href="mailto:shayanjalali.bioinformatics@gmail.com"><svg class="contact-icon" aria-hidden="true"><use href="#i-mail"/></svg>Email</a>
+          <a class="contact-link" href="https://www.linkedin.com/in/shayanjl" target="_blank" rel="noopener"><svg class="contact-icon" aria-hidden="true"><use href="#i-linkedin"/></svg>LinkedIn</a>
+          <a class="contact-link" href="https://github.com/shayanjl" target="_blank" rel="noopener"><svg class="contact-icon" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a>
+          <a class="contact-link" href="https://orcid.org/0009-0005-3909-2920" target="_blank" rel="noopener"><svg class="contact-icon" aria-hidden="true"><use href="#i-orcid"/></svg>ORCID</a>
+          <a class="contact-link" href="ShayanJL.pdf" target="_blank" rel="noopener"><svg class="contact-icon" aria-hidden="true"><use href="#i-cv"/></svg>CV (PDF)</a>
+          <a class="contact-link" href="https://youtube.com/@shayanjl" target="_blank" rel="noopener"><svg class="contact-icon" aria-hidden="true"><use href="#i-youtube"/></svg>YouTube</a>
+          <a class="contact-link" href="https://wa.me/message/OM3DBDl2O44DB1" target="_blank" rel="noopener"><svg class="contact-icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>WhatsApp</a>
+          <a class="contact-link" href="https://x.com/shayanbiotech" target="_blank" rel="noopener"><svg class="contact-icon" aria-hidden="true"><use href="#i-x"/></svg>X</a>
         </div>
       </div>
     </section>
@@ -365,21 +474,51 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <span class="footer-copy">© <span id="year"></span> Shayan Jalali</span>
-      <span class="footer-tech">React · TypeScript · Tailwind CSS · Bioinformatics</span>
+      <span class="footer-tech">Turku, Finland</span>
     </div>
   </footer>
 
-  <script type="module" src="assets/react/portfolio-hero.js"></script>
-
-  <!-- ============================================================
-       SCRIPTS
-  ============================================================ -->
   <script>
   (() => {
     'use strict';
 
     /* ── Year ─────────────────────────────────────────────────── */
     document.getElementById('year').textContent = new Date().getFullYear();
+
+    /* ── Header: solid once the page scrolls, menu on small screens ── */
+    const topbar = document.querySelector('.topbar');
+    const menuBtn = document.querySelector('.menu-btn');
+    const onScroll = () => topbar.classList.toggle('is-scrolled', window.scrollY > 24);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    menuBtn.addEventListener('click', () => {
+      const open = topbar.classList.toggle('menu-open');
+      menuBtn.setAttribute('aria-expanded', String(open));
+      menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    });
+    topbar.querySelectorAll('.nav a').forEach(a => a.addEventListener('click', () => {
+      topbar.classList.remove('menu-open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+      menuBtn.setAttribute('aria-label', 'Open menu');
+    }));
+
+    /* ── Section icons around the avatar drift with the pointer ─── */
+    const orbit = document.querySelector('.orbit');
+    if (orbit && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      window.addEventListener('pointermove', e => {
+        orbit.style.setProperty('--px', (e.clientX / window.innerWidth - 0.5).toFixed(3));
+        orbit.style.setProperty('--py', (e.clientY / window.innerHeight - 0.5).toFixed(3));
+      }, { passive: true });
+    }
+
+    /* ── Hero name drifts up as the page scrolls ───────────────── */
+    const heroName = document.querySelector('.hero-name');
+    if (heroName && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      window.addEventListener('scroll', () => {
+        const y = Math.min(window.scrollY, window.innerHeight);
+        heroName.style.transform = `translate3d(0, ${y * -0.25}px, 0)`;
+      }, { passive: true });
+    }
 
     /* ── Scroll reveal ────────────────────────────────────────── */
     const ro = new IntersectionObserver(entries => {
@@ -409,8 +548,9 @@
       slides.forEach((_, i) => {
         const dot = document.createElement('button');
         dot.className   = `dot${i === 0 ? ' active' : ''}`;
-        dot.setAttribute('role', 'tab');
-        dot.setAttribute('aria-label', `Slide ${i + 1}`);
+        if (i === 0) dot.setAttribute('aria-current', 'true');
+        dot.type = 'button';
+        dot.setAttribute('aria-label', `Show figure ${i + 1} of ${slides.length}`);
         dot.addEventListener('click', () => goTo(i));
         dotsEl.appendChild(dot);
       });
@@ -430,9 +570,11 @@
       const goTo = idx => {
         slides[current].classList.remove('active');
         dots[current].classList.remove('active');
+        dots[current].removeAttribute('aria-current');
         current = (idx + slides.length) % slides.length;
         slides[current].classList.add('active');
         dots[current].classList.add('active');
+        dots[current].setAttribute('aria-current', 'true');
         resetTimer();
         startProgress();
       };
@@ -440,14 +582,16 @@
       const next = () => goTo(current + 1);
       const prev = () => goTo(current - 1);
 
-      const startTimer = () => { timer = setInterval(next, interval); };
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduceMotion) paused = true;
+      const startTimer = () => { if (!reduceMotion) timer = setInterval(next, interval); };
       const resetTimer = () => { clearInterval(timer); if (!paused) startTimer(); };
 
       /* Pause on hover/focus */
       card.addEventListener('mouseenter', () => { paused = true;  clearInterval(timer); });
-      card.addEventListener('mouseleave', () => { paused = false; startTimer(); startProgress(); });
+      card.addEventListener('mouseleave', () => { if (reduceMotion) return; paused = false; startTimer(); startProgress(); });
       card.addEventListener('focusin',   () => { paused = true;  clearInterval(timer); });
-      card.addEventListener('focusout',  () => { paused = false; startTimer(); });
+      card.addEventListener('focusout',  () => { if (reduceMotion) return; paused = false; startTimer(); });
 
       /* Arrow buttons */
       if (prevBtn) prevBtn.addEventListener('click', prev);
@@ -455,6 +599,7 @@
 
       /* Keyboard on focused card */
       card.setAttribute('tabindex', '0');
+      card.setAttribute('aria-roledescription', 'carousel');
       card.addEventListener('keydown', e => {
         if (e.key === 'ArrowLeft')  { prev(); e.preventDefault(); }
         if (e.key === 'ArrowRight') { next(); e.preventDefault(); }
@@ -468,15 +613,14 @@
         if (Math.abs(diff) > 44) diff > 0 ? next() : prev();
       }, { passive: true });
 
-      startTimer();
-      startProgress();
+      if (!reduceMotion) { startTimer(); startProgress(); }
     };
 
-    initSlider({ sliderId:'gallery-slider',       dotsId:'gallery-dots', progressId:'gallery-progress', interval:2500 });
     initSlider({ sliderId:'illustrations-slider', dotsId:'illus-dots',   progressId:'illus-progress',   interval:3500 });
 
   })();
   </script>
 
+  <script type="module" src="assets/js/scene.js"></script>
 </body>
 </html>
