@@ -753,7 +753,7 @@ h1, h2, h3 { font-family: var(--font-display); }
   .gallery-grid  { grid-template-columns: repeat(3, 1fr); }
   .nav           { display: none; }
   .menu-btn      { display: block; }
-  .topbar-cv     { margin-left: auto; }
+  .menu-btn      { margin-left: auto; }
   .menu-open .nav {
     display: grid; position: absolute; top: 72px; left: 0; right: 0;
     background: var(--bg); border-bottom: 1px solid var(--border);
